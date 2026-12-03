@@ -63,6 +63,7 @@ main{padding-bottom:10px}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--good)}
 h1{font-size:clamp(25px,4.4vw,39px);max-width:26ch}
 h1 .hl{color:var(--accent)}
+h1 .nw{white-space:nowrap}
 .lede{color:var(--sub);font-size:16.5px;margin-top:12px;max-width:68ch}
 .hero-meta{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:18px;font-size:13px;color:var(--sub)}
 .hero-meta span{display:inline-flex;align-items:center;gap:6px}
