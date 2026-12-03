@@ -94,7 +94,7 @@
 
   <section class="hero">
     <span class="eyebrow"><span class="dot"></span>115 年度（2026）起扣點 90,501 元 · 補充保費 2.11%</span>
-    <h1>年終獎金被扣的兩筆錢，<span class="hl">一筆會退、一筆不會退</span>。</h1>
+    <h1>年終獎金被扣的兩筆錢，<span class="hl nw">一筆會退、一筆不會退</span>。</h1>
     <p class="lede">輸入投保金額與年終金額，一次看到 5% 所得稅預扣、二代健保 2.11% 補充保費，以及真正入帳的實領金額。順便告訴你距離 4 倍門檻還有多遠、差 1 元會差多少。</p>
     <div class="hero-meta">
       <span>✓ 免費、免註冊</span>
@@ -108,7 +108,7 @@
     <div class="txt" id="ansText">所得稅預扣 <b>10,000</b> 元、補充保費 <b>354</b> 元，合計扣 <b>10,354</b> 元。</div>
     <div class="chips-inline">
       <span>4 倍門檻 <b id="ansLimit">183,200</b></span>
-      <span>剩餘空間 <b id="ansRoom">0</b></span>
+      <span id="ansRoomWrap">剩餘空間 <b id="ansRoom">0</b></span>
     </div>
   </div>
 
@@ -439,7 +439,9 @@
     $('ansNet').textContent = 'NT$' + fmt(r.net);
     $('ansText').innerHTML = '所得稅預扣 <b>' + fmt(t.amount) + '</b> 元、補充保費 <b>' + fmt(h.amount) + '</b> 元，合計扣 <b>' + fmt(r.deductions) + '</b> 元。';
     $('ansLimit').textContent = fmt(h.limit4);
-    $('ansRoom').textContent = fmt(h.remainingAfter);
+    $('ansRoomWrap').innerHTML = h.remainingAfter > 0
+      ? '剩餘空間 <b>' + fmt(h.remainingAfter) + '</b>'
+      : '已達 4 倍門檻';
 
     /* head */
     $('resNet').textContent = 'NT$' + fmt(r.net);
