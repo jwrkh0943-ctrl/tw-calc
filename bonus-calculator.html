@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-site="tw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>年終獎金試算：5% 扣繳＋二代健保 2.11% 實領計算機（2026／2027）</title>
+<meta name="description" content="輸入投保金額與年終獎金，一次算出 5% 所得稅預扣、二代健保 2.11% 補充保費與實領金額。含 115／116 年度起扣點、4 倍投保金額門檻、1 元差陷阱與合法的分次給付比較。免費、免註冊，全部在瀏覽器計算。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/tw-calc/bonus-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#123a5e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="年終獎金研究室">
+<meta property="og:title" content="年終獎金試算：5% 扣繳＋二代健保 2.11% 實領計算機">
+<meta property="og:description" content="年終 20 萬、投保 45,800 元：先扣 10,000 元所得稅、再扣 354 元補充保費，實領 189,646 元。換成你的數字算一次。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/tw-calc/bonus-calculator.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a5e'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ETW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"年終獎金實領計算機：5% 扣繳與二代健保 2.11% 補充保費",
+  "url":"https://jwrkh0943-ctrl.github.io/tw-calc/bonus-calculator.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any browser",
+  "inLanguage":"zh-Hant-TW",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},
+  "description":"依薪資所得扣繳辦法與全民健康保險法，計算年終獎金等非每月給付薪資的 5% 所得稅扣繳、二代健保 2.11% 獎金補充保費與實領金額，並顯示 4 倍投保金額門檻與剩餘空間。",
+  "featureList":[
+    "115 年度（2026）起扣點 90,501 元、116 年度（2027）暫用值",
+    "5% 扣繳按給付全額計算，元以下無條件捨去",
+    "二代健保獎金補充保費 2.11%，取本次獎金與累計超過 4 倍投保金額部分的較小者",
+    "全年累計自 1 月 1 日起算，單次超過 1,000 萬元部分不計",
+    "起扣點前後 1 元的實領差異",
+    "顯示 4 倍門檻、已用累計與剩餘免扣空間"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"年終獎金研究室","item":"https://jwrkh0943-ctrl.github.io/tw-calc/"},
+    {"@type":"ListItem","position":2,"name":"年終獎金實領計算機","item":"https://jwrkh0943-ctrl.github.io/tw-calc/bonus-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"年終獎金多少錢會被扣 5%？","acceptedAnswer":{"@type":"Answer","text":"年終獎金、三節獎金屬於「非每月給付的薪資」。依薪資所得扣繳辦法第 6 條、第 7 條，每次給付金額達到當年度薪資所得扣繳稅額表「無配偶及受扶養親屬者」的起扣點，就要按給付全額扣 5%。民國 115 年度（2026 年）的起扣點是 90,501 元；114 年度是 88,501 元。116 年度（2027 年）的扣繳稅額表在 2026 年 12 月上旬尚未公告，本工具暫用 90,501 元，公告後請以新表為準。"}},
+    {"@type":"Question","name":"90,501 元是稅額還是給付金額？","acceptedAnswer":{"@type":"Answer","text":"是給付金額，不是稅額。給付金額達到 90,501 元，公司就按「全部給付額」乘 5%，不是只就超過 90,501 元的部分課稅。例如年終 100,000 元，預扣 5,000 元；年終 90,501 元，預扣 4,525 元。"}},
+    {"@type":"Question","name":"未達起扣點就不用申報嗎？","acceptedAnswer":{"@type":"Answer","text":"還是要申報。未達起扣點只是給付時不先扣稅，這筆獎金仍要併入員工當年度的薪資所得，公司仍應在次年 1 月底前申報扣（免）繳憑單。"}},
+    {"@type":"Question","name":"被扣的 5% 拿不回來嗎？","acceptedAnswer":{"@type":"Answer","text":"拿得回來，也可能要補。5% 只是預繳，隔年 5 月申報綜合所得稅時會用全年所得重新計算，已扣繳的稅額可以抵減應納稅額，多退少補。適用稅率 12% 以上的人，通常還要補差額。"}},
+    {"@type":"Question","name":"二代健保的 2.11% 也會退嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。獎金補充保費是就源扣取、繳給健保署的保險費，不是預繳稅款，沒有多退少補。這是它和 5% 所得稅最大的差別。"}},
+    {"@type":"Question","name":"4 倍是用月薪還是投保金額算？","acceptedAnswer":{"@type":"Answer","text":"用「給付當月的健保投保金額」× 4，不是用月薪、也不是用年終金額。投保金額要看薪資單上的健保投保金額欄，通常略高於月薪（依 115 年分級表共 58 級，最低 29,500 元、最高 313,000 元）。"}},
+    {"@type":"Question","name":"年終 20 萬、投保 45,800 元，為什麼補充保費只有 354 元？","acceptedAnswer":{"@type":"Answer","text":"4 倍投保金額是 183,200 元。全年累計獎金 200,000 元只超過門檻 16,800 元，補充保費的費基取「本次獎金」與「累計超過 4 倍部分」的較小者，也就是 16,800 元；16,800 × 2.11% = 354 元（四捨五入）。超過 4 倍的部分才是費基，不是整筆年終。"}},
+    {"@type":"Question","name":"分批發年終可以少扣補充保費嗎？","acceptedAnswer":{"@type":"Answer","text":"投保金額不變時，不行。獎金補充保費看的是全年累計，分幾次發，全年被計費的總額都等於「全年獎金 − 投保金額 × 4」，只差在每次扣多少、什麼時候扣。但分批可以影響 5% 所得稅預扣，因為所得稅是看「每一次給付」是否達到起扣點。"}},
+    {"@type":"Question","name":"年終改到 1 月發，會有差嗎？","acceptedAnswer":{"@type":"Answer","text":"有兩個差別。第一，補充保費的全年累計從 1 月 1 日重新起算，前一年已發的獎金不會占用新年的 4 倍額度。第二，所得歸屬會變成新年度，隔年 5 月才申報。給付日以實際發放、轉帳或匯撥日為準，不是公司決算日。"}},
+    {"@type":"Question","name":"獎金超過 2 萬元就要扣補充保費嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。2 萬元門檻只適用執行業務收入、股利、利息、租金；獎金沒有 2 萬元門檻，只有「全年累計超過當月投保金額 4 倍」的門檻。反過來說，一旦超過 4 倍，之後即使只發 2,000 元紅利，也要按 2.11% 扣取。"}},
+    {"@type":"Question","name":"投保金額調高，可以少扣一點嗎？","acceptedAnswer":{"@type":"Answer","text":"投保金額調高，4 倍門檻會變高，當月給付的獎金可計費空間變大；但投保金額調高本身會增加每月的健保費，而且只影響調整後當月給付的獎金，不溯及已發放的部分。是否划算要一起算，不建議只為了獎金調整投保金額。"}},
+    {"@type":"Question","name":"員工離職後才發年終，怎麼算？","acceptedAnswer":{"@type":"Answer","text":"仍要扣補充保費，且「當月投保金額」以被保險人離職當月的投保金額核計。全年累計獎金超過離職當月投保金額 4 倍的部分，依 2.11% 扣取。"}},
+    {"@type":"Question","name":"外籍員工或非居住者也一樣嗎？","acceptedAnswer":{"@type":"Answer","text":"不一樣。非中華民國境內居住的個人，薪資按給付額扣 18%；全月薪資給付總額在基本工資 1.5 倍以下者（115 年為 44,250 元）扣 6%。本工具計算的是境內居住者的 5% 扣繳。"}},
+    {"@type":"Question","name":"公司什麼時候要繳稅和保費？","acceptedAnswer":{"@type":"Answer","text":"5% 扣繳稅款要在次月 10 日前繳清；獎金補充保費要在給付日的次月底前向健保署繳納。兩者都要在次年 1 月底前辦理扣（免）繳憑單申報。"}},
+    {"@type":"Question","name":"哪些獎金適用這個計算機？","acceptedAnswer":{"@type":"Answer","text":"年終獎金、三節獎金、紅利、績效獎金等「非每月給付且未列入投保金額計算」的獎勵性給與。若該筆獎金已經列入投保金額計算，就不計入補充保費；本工具假設獎金未列入投保金額。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">跳到計算機</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="/tw-calc/"><span class="brand-mark">TW</span><span class="full">年終獎金研究室</span></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="bonus-calculator.html" aria-current="page">計算機</a>
+      <a href="split-bonus-calculator.html">分次給付</a>
+      <a href="nhi-4x-threshold.html" class="opt">4 倍門檻</a>
+      <a href="#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>115 年度（2026）起扣點 90,501 元 · 補充保費 2.11%</span>
+    <h1>年終獎金被扣的兩筆錢，<span class="hl">一筆會退、一筆不會退</span>。</h1>
+    <p class="lede">輸入投保金額與年終金額，一次看到 5% 所得稅預扣、二代健保 2.11% 補充保費，以及真正入帳的實領金額。順便告訴你距離 4 倍門檻還有多遠、差 1 元會差多少。</p>
+    <div class="hero-meta">
+      <span>✓ 免費、免註冊</span>
+      <span>✓ 全部在瀏覽器計算，不上傳</span>
+      <span>✓ 依 2026-12-03 現行法令與公告</span>
+    </div>
+  </section>
+
+  <div class="answer" id="answerBar" aria-live="polite">
+    <div class="big"><small>這次實領</small><span id="ansNet">NT$189,646</span></div>
+    <div class="txt" id="ansText">所得稅預扣 <b>10,000</b> 元、補充保費 <b>354</b> 元，合計扣 <b>10,354</b> 元。</div>
+    <div class="chips-inline">
+      <span>4 倍門檻 <b id="ansLimit">183,200</b></span>
+      <span>剩餘空間 <b id="ansRoom">0</b></span>
+    </div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>年終獎金實領計算機</h2>
+    <p class="sub">一個員工、一筆給付。同一家公司分好幾筆發，請用「分次給付」頁逐筆比較。</p>
+
+    <div class="calc-wrap">
+      <form class="card calc-card" id="form" autocomplete="off" onsubmit="return false">
+        <h2>你的數字</h2>
+        <p class="calc-sub">預設是投保 45,800 元、年終 200,000 元的例子。</p>
+
+        <div class="field">
+          <label>給付年度 <span class="hint">看實際發放日</span></label>
+          <div class="seg" id="yearSeg" role="group" aria-label="給付年度">
+            <button type="button" data-year="115" class="is-on">民國 115 年<small>2026 · 起扣 90,501</small></button>
+            <button type="button" data-year="116">民國 116 年<small>2027 · 表未公告</small></button>
+          </div>
+          <p class="field-note" id="yearNote">115 年度薪資所得扣繳稅額表已公告，起扣點 90,501 元。</p>
+        </div>
+
+        <div class="field">
+          <label for="insured">每月健保投保金額 <span class="hint">不是月薪</span></label>
+          <div class="input-row"><span class="unit before">NT$</span><input type="number" id="insured" value="45800" min="0" step="100" inputmode="numeric"></div>
+          <div class="chips" id="insuredChips">
+            <button type="button" class="chip" data-ins="29500">29,500</button>
+            <button type="button" class="chip" data-ins="36300">36,300</button>
+            <button type="button" class="chip is-on" data-ins="45800">45,800</button>
+            <button type="button" class="chip" data-ins="60800">60,800</button>
+            <button type="button" class="chip" data-ins="87600">87,600</button>
+          </div>
+          <details class="adv">
+            <summary>不知道投保金額？用月薪換算</summary>
+            <div class="field" style="margin-bottom:6px">
+              <label for="salary">月薪 <span class="hint">本薪、津貼等經常性給與</span></label>
+              <div class="input-row"><span class="unit before">NT$</span><input type="number" id="salary" placeholder="例：45,000" min="0" step="1000" inputmode="numeric"></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="mapBtn">換算投保金額</button>
+            <p class="field-note">依 115 年健保投保金額分級表（58 級）取第一個不低於月薪的級距，上限 313,000 元。</p>
+          </details>
+        </div>
+
+        <div class="field">
+          <label for="ytd">今年已領的獎金累計 <span class="hint">1/1 起，同一家公司</span></label>
+          <div class="input-row"><span class="unit before">NT$</span><input type="number" id="ytd" value="0" min="0" step="1000" inputmode="numeric"></div>
+          <div class="chips" id="ytdChips">
+            <button type="button" class="chip is-on" data-ytd="0">0</button>
+            <button type="button" class="chip" data-ytd="100000">10 萬</button>
+            <button type="button" class="chip" data-ytd="200000">20 萬</button>
+            <button type="button" class="chip" data-ytd="500000">50 萬</button>
+          </div>
+          <p class="field-note">年終、三節獎金、紅利、績效獎金都要加進來；已列入投保金額的給與不用算。</p>
+        </div>
+
+        <div class="field">
+          <label for="bonus">這次要發的年終獎金 <span class="hint">含稅前全額</span></label>
+          <div class="input-row"><span class="unit before">NT$</span><input type="number" id="bonus" value="200000" min="0" step="1000" inputmode="numeric"></div>
+          <div class="chips" id="bonusChips">
+            <button type="button" class="chip" data-bonus="90500">90,500</button>
+            <button type="button" class="chip" data-bonus="90501">90,501</button>
+            <button type="button" class="chip" data-bonus="100000">10 萬</button>
+            <button type="button" class="chip is-on" data-bonus="200000">20 萬</button>
+            <button type="button" class="chip" data-bonus="500000">50 萬</button>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>進階：手動調整起扣點與費率</summary>
+          <div class="field">
+            <label for="threshold">起扣點 <span class="hint">預設依年度</span></label>
+            <div class="input-row"><span class="unit before">NT$</span><input type="number" id="threshold" value="90501" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field" style="margin-bottom:4px">
+            <label for="rate">補充保費費率 <span class="hint">%</span></label>
+            <div class="input-row"><input type="number" id="rate" value="2.11" min="0" step="0.01" inputmode="decimal"><span class="unit">%</span></div>
+          </div>
+          <p class="field-note">116 年度扣繳稅額表公告後，把新的起扣金額填進來即可。</p>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="calcBtn">重新計算</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">回到預設</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="card result-card" id="resultCard">
+          <div class="result-head" id="resHead">
+            <div class="rh-label">本次年終實際入帳</div>
+            <div class="rh-value" id="resNet">NT$189,646</div>
+            <div class="rh-sub" id="resSub">年終 200,000 元 − 所得稅 10,000 元 − 補充保費 354 元</div>
+            <span class="rh-pill" id="resPill">兩筆都會扣</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>5% 所得稅預扣</dt><dd id="kpiTax" class="neg">NT$10,000</dd></li>
+              <li class="kpi"><dt>2.11% 補充保費</dt><dd id="kpiNhi" class="neg">NT$354</dd></li>
+              <li class="kpi"><dt>合計先扣</dt><dd id="kpiTotal">NT$10,354</dd></li>
+              <li class="kpi"><dt>實領率</dt><dd id="kpiRate">94.8%</dd></li>
+            </ul>
+
+            <table class="result-tbl">
+              <thead><tr><th>項目</th><th class="r">金額（元）</th></tr></thead>
+              <tbody>
+                <tr><td>年終獎金（稅前）<small id="rowBonusNote">本次給付</small></td><td class="r" id="rowBonus">200,000</td></tr>
+                <tr><td>− 所得稅預扣（5%）<small id="rowTaxNote">已達起扣點，按全額扣 5%</small></td><td class="r" id="rowTax">−10,000</td></tr>
+                <tr><td>− 二代健保補充保費（2.11%）<small id="rowNhiNote">累計超過 4 倍的部分 16,800 元</small></td><td class="r" id="rowNhi">−354</td></tr>
+                <tr class="total"><td>實領金額</td><td class="r" id="rowNet">189,646</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout" id="taxCallout">
+              <span class="ci">①</span>
+              <span id="taxText"><b>所得稅：</b>起扣點 90,501 元，本次 200,000 元超過 109,499 元，公司先扣 5% ＝ 10,000 元，次月 10 日前繳庫。這筆是預繳，明年 5 月申報時多退少補。</span>
+            </div>
+
+            <div class="callout warn" id="nhiCallout">
+              <span class="ci">②</span>
+              <span id="nhiText"><b>補充保費：</b>4 倍門檻 183,200 元（45,800 × 4），今年累計 200,000 元，超過 16,800 元；本次 200,000 元大於超過額，所以費基是 16,800 元，× 2.11% ＝ 354 元。這筆不退。</span>
+            </div>
+            <div class="bar" aria-hidden="true"><i id="nhiBar" style="width:100%"></i></div>
+            <p class="field-note" id="nhiBarNote">今年獎金累計已達 4 倍門檻 100%。之後再發的獎金，每一元都會被扣 2.11%。</p>
+          </div>
+          <div class="result-foot">
+            <span id="footYear">115 年度 · 起扣點 90,501 元</span>
+            <span>試算結果僅供參考，實際以公司扣繳與健保署認定為準</span>
+          </div>
+        </div>
+
+        <div class="card cta-card" id="trapCard">
+          <h3>起扣點前後的 1 元懸崖</h3>
+          <p>所得稅看的是「給付全額有沒有跨過起扣點」，不是超過多少課多少。少 1 元，可能少扣一整筆 5%。</p>
+          <div class="trap">
+            <div class="trap-card good">
+              <h4 id="trapAHead">年終 90,500 元（少 1 元）</h4>
+              <div class="amt" id="trapANet">實領 90,500 元</div>
+              <div class="small" id="trapATax">所得稅 0 元 · 補充保費 0 元</div>
+            </div>
+            <div class="trap-card bad">
+              <h4 id="trapBHead">年終 90,501 元（剛好達到）</h4>
+              <div class="amt" id="trapBNet">實領 85,976 元</div>
+              <div class="small" id="trapBTax">所得稅 4,525 元 · 補充保費 0 元</div>
+            </div>
+          </div>
+          <p class="field-note" id="trapNote">多領 1 元，當月少拿 4,524 元。這不是多繳稅，是現金流被提前扣住；明年 5 月結算時會依全年所得多退少補。</p>
+        </div>
+
+        <div class="card cta-card">
+          <h3>下一步</h3>
+          <p>如果這筆年終剛好卡在 90,501 元附近，先看分次給付能不能把 5% 預扣降到 0。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-sm" href="split-bonus-calculator.html">比較分次給付 →</a>
+            <a class="btn btn-ghost btn-sm" href="nhi-4x-threshold.html">查 4 倍門檻對照表</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>為什麼會有兩筆扣款？</h2>
+    <div class="prose">
+      <p>年終獎金在稅務上叫「非每月給付的薪資」。它同時踩到兩套完全不同的制度，算法、門檻、年度起算點都不一樣，所以常有人算錯。</p>
+
+      <h3>第一關：所得稅 5% 預扣 — 看「這一次」</h3>
+      <p>依薪資所得扣繳辦法第 6 條、第 7 條，公司每次給付獎金時，看這一次的金額有沒有達到當年度的起扣點。達到就按<b>給付全額</b>扣 5%，沒達到就免扣，但兩者都要列單申報。它不跟當月薪水合併，也不跟其他獎金合併。</p>
+      <div class="formula">115 年度：給付金額 ≥ 90,501 元 → 扣繳稅額 = 給付金額 × 5%（元以下無條件捨去）
+        115 年度：給付金額 &lt; 90,501 元 → 0 元（仍須申報）</div>
+      <p>這筆錢是<b>預繳</b>。明年 5 月申報綜合所得稅時，全年所得算出的應納稅額會先扣掉已扣繳的稅款，多退少補。所以它影響的是「現在手上少多少現金」，不是最終稅負。</p>
+
+      <h3>第二關：二代健保 2.11% 補充保費 — 看「全年累計」</h3>
+      <p>依全民健康保險法第 31 條，投保單位給付的獎金，<b>全年累計超過當月投保金額 4 倍</b>的部分，要按 2.11% 扣取補充保費。全年累計從 1 月 1 日算到這次給付日；4 倍基準是「給付當月」的投保金額。</p>
+      <div class="formula">累計超過額 =（今年已領獎金 ＋ 本次獎金）−（當月投保金額 × 4）
+        費基 = min（本次獎金, 累計超過額, 1,000 萬元）
+        補充保費 = 費基 × 2.11%（元以下四捨五入）</div>
+      <p>為什麼要取「較小者」？因為超過門檻的那一段，可能有一部分在上一筆已經扣過了。取本次金額與累計超過額的較小值，才不會重複扣。這也是為什麼年終 20 萬、投保 45,800 元，補充保費只有 354 元：超過 4 倍的只有 16,800 元。</p>
+      <p>這筆錢<b>不是預繳</b>，是實實在在繳給健保署的保險費，不會退。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2026／2027 該用哪個數字？</h2>
+    <p class="sub">年度看的是「實際給付日」，不是公司決算日或會計年度。</p>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>給付年度</th><th class="r">所得稅起扣點</th><th class="r">補充保費費率</th><th>狀態與依據</th></tr></thead>
+        <tbody>
+          <tr><td>民國 114 年（2025）</td><td class="r">88,501 元</td><td class="r">2.11%</td><td>已公告，僅供回頭核對</td></tr>
+          <tr class="hl"><td>民國 115 年（2026）</td><td class="r">90,501 元</td><td class="r">2.11%</td><td>財政部 114-12-04 台財稅字第 11404675280 號函發布</td></tr>
+          <tr><td>民國 116 年（2027）</td><td class="r">90,501 元<span class="badge warn">暫用</span></td><td class="r">2.11%</td><td>扣繳稅額表尚未公告；116 年度免稅額、扣除額、級距未調整（財政部 115-12-01 公告），暫以 115 年度推算</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <span class="ci">!</span>
+      <span><b>2027 年春節（1、2 月）才發的年終，要用 116 年度的表。</b>財政部往年 12 月上旬發布次年度的扣繳稅額表；公告後請把新起扣點填進「進階」欄位，或直接改用新年度試算。補充保費費率目前仍為 2.11%，116 年最低工資調為 30,900 元，健保分級表下限依健保法第 19 條第 2 項自調整生效次月起調整，實際級距以健保署公告為準。</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>HR 與會計的 10 項檢核</h2>
+    <div class="prose">
+      <ul class="checklist">
+        <li>確認給付日落在哪一個年度，用當年度的起扣點，不要沿用去年的表。</li>
+        <li>5% 扣繳看「每一次給付」；同一天發的年終與績效獎金若合併匯款，通常視為一筆。</li>
+        <li>補充保費看「全年累計」，把年終、三節、紅利、績效獎金全部加進來。</li>
+        <li>4 倍基準是「給付當月投保金額」，不是月薪、不是年薪、也不是去年的投保金額。</li>
+        <li>獎金沒有 2 萬元免扣門檻；2 萬元只適用執行業務收入、股利、利息、租金。</li>
+        <li>費基取本次獎金與累計超過額的較小者，才不會重複扣已扣過的部分。</li>
+        <li>單次給付超過 1,000 萬元的部分不計補充保費。</li>
+        <li>員工離職後才發獎金，以離職當月投保金額核計 4 倍。</li>
+        <li>5% 稅款次月 10 日前繳庫；補充保費於給付日次月底前繳納。</li>
+        <li>不論有沒有扣，次年 1 月底前都要申報扣（免）繳憑單。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>合法的三個調整方向</h2>
+    <div class="prose">
+      <p>以下都不是逃稅，只是改變給付時點或金額結構，讓現金流與保險費負擔更合理。實際做法要跟公司的薪資制度與會計師確認。</p>
+      <h3>1. 分次給付，讓每次低於起扣點（只影響所得稅）</h3>
+      <p>所得稅看每一次給付。把 25 萬年終拆成 3 次、每次約 8.3 萬，每次都沒達到 90,501 元，依法就免予扣繳，當月實領增加。全年所得與最終稅負不變，只是不用先墊 5%。補充保費則不會因此變少，因為它看全年累計。<a href="split-bonus-calculator.html">用分次給付計算機試算 →</a></p>
+      <h3>2. 改到 1 月發，讓累計歸零（影響補充保費與所得年度）</h3>
+      <p>補充保費的全年累計從 1 月 1 日重新起算。若前一年已領的獎金很多，把年終移到 1 月發，可以重新取得 4 倍投保金額的空間。代價是所得歸屬變成新年度，員工隔年 5 月才申報；對員工的現金流則是晚一點拿到。</p>
+      <h3>3. 確認投保金額是否正確（影響 4 倍門檻）</h3>
+      <p>4 倍門檻跟著投保金額走。若投保金額長期低報，獎金超過 4 倍的機率就高；若依法調高投保金額，門檻會變高，但每月健保費也增加。先確認級距正確，再評估是否划算，不建議只為了獎金調整。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>常見問題</h2>
+    <div class="faq">
+      <details><summary>年終獎金多少錢會被扣 5%？</summary><p>年終、三節獎金屬於「非每月給付的薪資」。每次給付達到當年度薪資所得扣繳稅額表「無配偶及受扶養親屬者」的起扣點，就按給付全額扣 5%。115 年度（2026）是 90,501 元，114 年度是 88,501 元；116 年度（2027）尚未公告，本工具暫用 90,501 元。</p></details>
+      <details><summary>90,501 元是稅額還是給付金額？</summary><p>是給付金額。達到 90,501 元，就按「全部給付額」乘 5%，不是只課超過的那 1 元。年終 100,000 元扣 5,000 元；年終 90,501 元扣 4,525 元。</p></details>
+      <details><summary>未達起扣點就不用申報嗎？</summary><p>還是要。未達起扣點只是給付時不先扣，這筆獎金仍要併入當年薪資所得，公司仍要在次年 1 月底前申報扣（免）繳憑單。</p></details>
+      <details><summary>被扣的 5% 拿不回來嗎？</summary><p>拿得回來，也可能要補。5% 是預繳，隔年 5 月申報時用全年所得重新計算，已扣繳稅額可以抵減，多退少補。適用 12% 以上稅率的人通常還要補差額。</p></details>
+      <details><summary>二代健保的 2.11% 也會退嗎？</summary><p>不會。那是就源扣取、繳給健保署的保險費，不是預繳稅款，沒有多退少補。</p></details>
+      <details><summary>4 倍是用月薪還是投保金額算？</summary><p>用「給付當月的健保投保金額」× 4。投保金額看薪資單上的健保投保金額欄，依 115 年分級表共 58 級，最低 29,500 元、最高 313,000 元。</p></details>
+      <details><summary>年終 20 萬、投保 45,800 元，為什麼補充保費只有 354 元？</summary><p>4 倍是 183,200 元，200,000 元只超過 16,800 元。費基取「本次獎金」與「累計超過 4 倍部分」的較小者，也就是 16,800 元；16,800 × 2.11% ＝ 354 元。不是整筆年終都要扣。</p></details>
+      <details><summary>分批發年終可以少扣補充保費嗎？</summary><p>投保金額不變時不行。補充保費看全年累計，分幾次發，全年被計費的總額都等於「全年獎金 − 投保金額 × 4」，只差在每次扣多少。但分批可以影響 5% 所得稅預扣，因為所得稅看每一次給付。</p></details>
+      <details><summary>年終改到 1 月發，會有差嗎？</summary><p>有。補充保費的全年累計從 1 月 1 日重新起算，前一年已發的獎金不會占用新年的 4 倍額度；所得也歸新年度，隔年 5 月才申報。給付日以實際發放、轉帳或匯撥日為準。</p></details>
+      <details><summary>獎金超過 2 萬元就要扣補充保費嗎？</summary><p>不用。2 萬元門檻只適用執行業務收入、股利、利息、租金；獎金只有「全年累計超過當月投保金額 4 倍」的門檻。超過 4 倍後，即使只發 2,000 元紅利也要扣 2.11%。</p></details>
+      <details><summary>投保金額調高，可以少扣一點嗎？</summary><p>4 倍門檻會變高，當月給付的獎金可計費空間變大；但每月健保費也增加，且只影響調整後當月給付的獎金，不溯及已發放部分。先確認級距正確，再評估是否划算。</p></details>
+      <details><summary>員工離職後才發年終，怎麼算？</summary><p>仍要扣補充保費，當月投保金額以離職當月的投保金額核計；超過 4 倍的部分按 2.11% 扣取。</p></details>
+      <details><summary>外籍員工或非居住者也一樣嗎？</summary><p>不一樣。非中華民國境內居住的個人，薪資按給付額扣 18%；全月薪資給付總額在基本工資 1.5 倍以下者（115 年 44,250 元）扣 6%。本工具算的是境內居住者的 5%。</p></details>
+      <details><summary>公司什麼時候要繳稅和保費？</summary><p>5% 稅款次月 10 日前繳清；補充保費在給付日次月底前向健保署繳納；兩者都要在次年 1 月底前申報扣（免）繳憑單。</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>資料來源與範圍</h2>
+    <div class="prose">
+      <p class="small">查核日 2026-12-03。主要依據：薪資所得扣繳辦法第 6、7 條；各類所得扣繳率標準第 2、13 條；全民健康保險法第 31 條；全民健康保險扣取及繳納補充保險費辦法第 4、6 條；健保署《扣取及繳納補充保險費實務手冊》115.01 版；財政部 115 年度薪資所得扣繳稅額表（114-12-04 台財稅字第 11404675280 號函）；財政部高雄國稅局 2026-01-28 年終獎金扣繳說明；衛生福利部 114-12-12 衛部保字第 1140153424 號令（115 年投保金額分級表）；勞動部 115-10-16 最低工資公告（116 年月薪 30,900 元）。</p>
+      <p class="small">本頁為一般性試算，不是個案稅務或法律意見。實際扣繳以公司人資／會計系統與財政部、健保署認定為準；金額計算至元，所得稅元以下無條件捨去、補充保費元以下四捨五入。</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>年終獎金研究室</h4>
+        <p class="foot-note">給台灣上班族與 HR 的免費試算工具。所有計算都在你的瀏覽器完成，不上傳、不登入。</p>
+      </div>
+      <div>
+        <h4>工具</h4>
+        <ul>
+          <li><a href="bonus-calculator.html">年終獎金實領計算機</a></li>
+          <li><a href="split-bonus-calculator.html">分次給付比較機</a></li>
+          <li><a href="nhi-4x-threshold.html">二代健保 4 倍門檻表</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多工具</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">全部免費工具</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab（EN）</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/au-calc/">Payday Lab AU</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/">JP Calc</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 年終獎金研究室 · 一般性資訊，非稅務或法律意見 · <a href="privacy.html">隱私權</a></p>
+  </div>
+</footer>
+
+<script src="tw-calc-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = TWCalc.format;
+  var year = '115';
+
+  function intVal(id) {
+    var v = Number(($(id).value || '').replace(/,/g, ''));
+    return isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  }
+
+  function setYear(y) {
+    year = y;
+    Array.prototype.forEach.call($('yearSeg').querySelectorAll('button'), function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-year') === y);
+    });
+    var info = TWCalc.yearInfo(y);
+    $('threshold').value = info.threshold;
+    $('yearNote').textContent = info.confirmed
+      ? info.year + ' 年度薪資所得扣繳稅額表已公告，起扣點 ' + fmt(info.threshold) + ' 元。'
+      : '116 年度扣繳稅額表尚未公告；因免稅額、扣除額與級距未調整，暫以 115 年度 ' + fmt(info.threshold) + ' 元推算，公告後可手動修改。';
+    render();
+  }
+
+  function render() {
+    var insured = intVal('insured') || 29500;
+    var ytd = intVal('ytd');
+    var bonus = intVal('bonus');
+    var threshold = intVal('threshold') || TWCalc.thresholdFor(year);
+    var ratePct = Number($('rate').value);
+    var rate = isFinite(ratePct) && ratePct > 0 ? ratePct / 100 : 0.0211;
+
+    var r = TWCalc.compute({ bonus: bonus, ytd: ytd, insured: insured, year: year, threshold: threshold, rate: rate });
+    var t = r.tax, h = r.nhi;
+
+    /* top answer */
+    $('ansNet').textContent = 'NT$' + fmt(r.net);
+    $('ansText').innerHTML = '所得稅預扣 <b>' + fmt(t.amount) + '</b> 元、補充保費 <b>' + fmt(h.amount) + '</b> 元，合計扣 <b>' + fmt(r.deductions) + '</b> 元。';
+    $('ansLimit').textContent = fmt(h.limit4);
+    $('ansRoom').textContent = fmt(h.remainingAfter);
+
+    /* head */
+    $('resNet').textContent = 'NT$' + fmt(r.net);
+    $('resSub').textContent = '年終 ' + fmt(bonus) + ' 元 − 所得稅 ' + fmt(t.amount) + ' 元 − 補充保費 ' + fmt(h.amount) + ' 元';
+    var pill = '兩筆都會扣', cls = 'result-head';
+    if (!t.applies && h.amount === 0) { pill = '兩筆都不用扣'; cls += ' is-clean'; }
+    else if (!t.applies) { pill = '只有補充保費'; }
+    else if (h.amount === 0) { pill = '只有所得稅'; cls += ' is-double'; }
+    $('resPill').textContent = pill;
+    $('resHead').className = cls;
+
+    /* kpis */
+    $('kpiTax').textContent = t.amount ? 'NT$' + fmt(t.amount) : 'NT$0';
+    $('kpiTax').className = t.amount ? 'neg' : 'zero';
+    $('kpiNhi').textContent = h.amount ? 'NT$' + fmt(h.amount) : 'NT$0';
+    $('kpiNhi').className = h.amount ? 'neg' : 'zero';
+    $('kpiTotal').textContent = 'NT$' + fmt(r.deductions);
+    $('kpiRate').textContent = (r.netRate * 100).toFixed(1) + '%';
+
+    /* table */
+    $('rowBonus').textContent = fmt(bonus);
+    $('rowTax').textContent = t.amount ? '−' + fmt(t.amount) : '0';
+    $('rowNhi').textContent = h.amount ? '−' + fmt(h.amount) : '0';
+    $('rowNet').textContent = fmt(r.net);
+    $('rowTaxNote').textContent = t.applies
+      ? '已達起扣點 ' + fmt(t.threshold) + ' 元，按全額扣 5%'
+      : '未達起扣點 ' + fmt(t.threshold) + ' 元，免預扣（仍須申報）';
+    $('rowNhiNote').textContent = h.base > 0
+      ? '計費費基 ' + fmt(h.base) + ' 元（超過 4 倍的部分）'
+      : '未超過 4 倍門檻，免扣';
+
+    /* tax callout */
+    if (t.applies) {
+      $('taxText').innerHTML = '<b>所得稅：</b>起扣點 ' + fmt(t.threshold) + ' 元，本次 ' + fmt(bonus) + ' 元超過 ' + fmt(t.gap) +
+        ' 元，公司先扣 5% ＝ ' + fmt(t.amount) + ' 元，次月 10 日前繳庫。這筆是預繳，明年 5 月申報時多退少補。';
+    } else {
+      $('taxText').innerHTML = '<b>所得稅：</b>本次 ' + fmt(bonus) + ' 元未達 ' + fmt(t.threshold) + ' 元起扣點，免預扣。' +
+        (bonus > 0 ? '距離起扣點還差 ' + fmt(Math.abs(t.gap)) + ' 元。' : '') + '這筆仍要併入全年薪資所得，公司仍須申報扣（免）繳憑單。';
+    }
+
+    /* NHI callout */
+    if (h.amount > 0) {
+      $('nhiText').innerHTML = '<b>補充保費：</b>4 倍門檻 ' + fmt(h.limit4) + ' 元（' + fmt(insured) + ' × 4），今年累計 ' + fmt(h.cumulative) +
+        ' 元，超過 ' + fmt(h.excess) + ' 元；' + (h.base === bonus && bonus < h.excess ? '本次 ' + fmt(bonus) + ' 元小於超過額，' : '') +
+        '費基 ' + fmt(h.base) + ' 元 × 2.11% ＝ ' + fmt(h.amount) + ' 元。這筆不退。';
+    } else if (h.over) {
+      $('nhiText').innerHTML = '<b>補充保費：</b>已超過 4 倍門檻 ' + fmt(h.limit4) + ' 元，但本次費基不足 1 元，四捨五入後為 0 元。';
+    } else {
+      $('nhiText').innerHTML = '<b>補充保費：</b>4 倍門檻 ' + fmt(h.limit4) + ' 元（' + fmt(insured) + ' × 4），今年累計 ' + fmt(h.cumulative) +
+        ' 元，還沒超過，本次免扣。還剩 ' + fmt(h.remainingAfter) + ' 元的獎金空間。';
+    }
+
+    var pctUsed = h.limit4 > 0 ? Math.min(100, h.cumulative / h.limit4 * 100) : 100;
+    $('nhiBar').style.width = pctUsed + '%';
+    $('nhiBar').className = pctUsed >= 100 ? 'full' : '';
+    $('nhiBarNote').textContent = pctUsed >= 100
+      ? '今年獎金累計已達 4 倍門檻 ' + pctUsed.toFixed(0) + '%。之後再發的獎金，每一元都會被扣 2.11%。'
+      : '今年獎金累計 ' + fmt(h.cumulative) + ' 元，還差 ' + fmt(h.remainingAfter) + ' 元才到 4 倍門檻。';
+
+    /* 1 元懸崖 */
+    var low = Math.max(0, t.threshold - 1);
+    var lowR = TWCalc.compute({ bonus: low, ytd: ytd, insured: insured, year: year, threshold: threshold, rate: rate });
+    var atR = TWCalc.compute({ bonus: t.threshold, ytd: ytd, insured: insured, year: year, threshold: threshold, rate: rate });
+    $('trapAHead').textContent = '年終 ' + fmt(low) + ' 元（少 1 元）';
+    $('trapANet').textContent = '實領 ' + fmt(lowR.net) + ' 元';
+    $('trapATax').textContent = '所得稅 ' + fmt(lowR.tax.amount) + ' 元 · 補充保費 ' + fmt(lowR.nhi.amount) + ' 元';
+    $('trapBHead').textContent = '年終 ' + fmt(t.threshold) + ' 元（剛好達到）';
+    $('trapBNet').textContent = '實領 ' + fmt(atR.net) + ' 元';
+    $('trapBTax').textContent = '所得稅 ' + fmt(atR.tax.amount) + ' 元 · 補充保費 ' + fmt(atR.nhi.amount) + ' 元';
+    var diff = lowR.net - atR.net;
+    $('trapNote').textContent = diff > 0
+      ? '多領 1 元，當月少拿 ' + fmt(diff) + ' 元。這不是多繳稅，是現金流被提前扣住；明年 5 月結算時會依全年所得多退少補。'
+      : '這組數字下兩者實領相同，因為補充保費的累計剛好也跨過門檻。';
+
+    /* footer + URL */
+    $('footYear').textContent = TWCalc.yearInfo(year).year + ' 年度 · 起扣點 ' + fmt(t.threshold) + ' 元';
+    try {
+      var q = new URLSearchParams(location.search);
+      q.set('bonus', bonus); q.set('insured', insured); q.set('ytd', ytd); q.set('year', year);
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    } catch (e) {}
+
+    syncChips(insured, ytd, bonus);
+  }
+
+  function syncChips(insured, ytd, bonus) {
+    Array.prototype.forEach.call($('insuredChips').querySelectorAll('.chip'), function (b) {
+      b.classList.toggle('is-on', Number(b.getAttribute('data-ins')) === insured);
+    });
+    Array.prototype.forEach.call($('ytdChips').querySelectorAll('.chip'), function (b) {
+      b.classList.toggle('is-on', Number(b.getAttribute('data-ytd')) === ytd);
+    });
+    Array.prototype.forEach.call($('bonusChips').querySelectorAll('.chip'), function (b) {
+      b.classList.toggle('is-on', Number(b.getAttribute('data-bonus')) === bonus);
+    });
+  }
+
+  var form = $('form');
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  $('calcBtn').addEventListener('click', function () { render(); $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('resetBtn').addEventListener('click', function () {
+    $('insured').value = '45800'; $('ytd').value = '0'; $('bonus').value = '200000'; $('rate').value = '2.11';
+    $('salary').value = '';
+    setYear('115');
+  });
+
+  Array.prototype.forEach.call($('yearSeg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { setYear(b.getAttribute('data-year')); });
+  });
+  Array.prototype.forEach.call($('insuredChips').querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () { $('insured').value = b.getAttribute('data-ins'); render(); });
+  });
+  Array.prototype.forEach.call($('ytdChips').querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () { $('ytd').value = b.getAttribute('data-ytd'); render(); });
+  });
+  Array.prototype.forEach.call($('bonusChips').querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () { $('bonus').value = b.getAttribute('data-bonus'); render(); });
+  });
+  $('mapBtn').addEventListener('click', function () {
+    var s = intVal('salary');
+    if (!s) { $('salary').focus(); return; }
+    $('insured').value = String(TWCalc.insuredFromSalary(s));
+    render();
+  });
+
+  /* URL parameters */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('bonus')) { $('bonus').value = q.get('bonus'); }
+    if (q.get('insured')) { $('insured').value = q.get('insured'); }
+    if (q.get('ytd')) { $('ytd').value = q.get('ytd'); }
+    var y = q.get('year');
+    if (y === '114' || y === '115' || y === '116') { setYear(y); return; }
+  })();
+
+  render();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+  data-lang="zh"
+  data-report-target="#resultCard"
+  data-cta-href="https://jwrkh0943-ctrl.github.io/tw-calc/split-bonus-calculator.html"
+  data-cta-label="比較分次給付"
+  data-cta-note="把 5% 預扣降到 0"
+  data-embed-hide="#trapCard"></script>
+</body>
+</html>
