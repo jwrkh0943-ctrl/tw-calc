@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-site="tw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>年終獎金分次給付試算：5% 預扣降到 0、補充保費不變（2026）</title>
+<meta name="description" content="把年終獎金拆成幾次發，5% 所得稅預扣可以降到 0；二代健保 2.11% 補充保費則看全年累計，不會因此變少。輸入總額與次數，逐次比較實領、稅與保費。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/tw-calc/split-bonus-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#123a5e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="年終獎金研究室">
+<meta property="og:title" content="年終獎金分次給付試算：5% 預扣降到 0、補充保費不變">
+<meta property="og:description" content="拆成 3 次、每次低於 90,501 元，25 萬年終的 12,500 元預扣變成 0；補充保費仍是 1,409 元。逐次表格與最少次數一次看。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/tw-calc/split-bonus-calculator.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a5e'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ETW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"年終獎金分次給付比較機",
+  "url":"https://jwrkh0943-ctrl.github.io/tw-calc/split-bonus-calculator.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any browser",
+  "inLanguage":"zh-Hant-TW",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},
+  "description":"比較年終獎金一次發與分次發的 5% 所得稅預扣、2.11% 二代健保補充保費與實領金額，並算出每次都低於起扣點所需的最少給付次數。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"年終獎金研究室","item":"https://jwrkh0943-ctrl.github.io/tw-calc/"},
+    {"@type":"ListItem","position":2,"name":"年終獎金分次給付比較機","item":"https://jwrkh0943-ctrl.github.io/tw-calc/split-bonus-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"分次發年終，真的可以少扣 5% 嗎？","acceptedAnswer":{"@type":"Answer","text":"所得稅的扣繳是看「每一次給付」有沒有達到起扣點（115 年度為 90,501 元）。把一筆 25 萬的年終分成 3 次、每次約 8.3 萬，每一次都未達起扣點，依法就免予扣繳，當月實領會增加。但這只是不預先扣款，全年所得與明年 5 月申報的稅負完全不變。"}},
+    {"@type":"Question","name":"分次發，二代健保補充保費會變少嗎？","acceptedAnswer":{"@type":"Answer","text":"投保金額不變時不會。獎金補充保費看的是全年累計超過當月投保金額 4 倍的部分，分幾次發，全年被計費的總額都等於「全年獎金 − 投保金額 × 4」。唯一差異是每次分別四捨五入，全年可能差 1、2 元。"}},
+    {"@type":"Question","name":"要分幾次才能完全不用預扣？","acceptedAnswer":{"@type":"Answer","text":"把獎金總額除以（起扣點 − 1）後無條件進位。以 115 年度 90,501 元為例，25 萬元需要 3 次（25 萬 ÷ 90,500 = 2.76），每次約 8.3 萬元；18 萬元需要 2 次。"}},
+    {"@type":"Question","name":"同一個月分兩天匯款，算兩次給付嗎？","acceptedAnswer":{"@type":"Answer","text":"扣繳看的是「每次給付」。實務上同一天、同一筆匯款通常視為一次；不同給付日、分別造冊給付比較沒有爭議。若公司把人資系統的同月獎金合併計算，仍可能被視為一次，實際以扣繳義務人的作業與國稅局認定為準。"}},
+    {"@type":"Question","name":"分次給付會被認定為規避稅負嗎？","acceptedAnswer":{"@type":"Answer","text":"不會，因為 5% 只是預繳，不是最終稅額，全年所得一樣要申報，稅負沒有減少。分次給付改變的是現金流時點。但仍應有實際的給付事由與日期，不能事後補造文件。"}},
+    {"@type":"Question","name":"跨到 1 月才發，會有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"補充保費的全年累計從 1 月 1 日重新起算，前一年已發的獎金不會占用新年的 4 倍額度；所得也歸屬新年度，隔年 5 月才申報。若前一年獎金已超過 4 倍，跨年給付通常是最有效的補充保費調整方式。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">跳到計算機</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="/tw-calc/"><span class="brand-mark">TW</span><span class="full">年終獎金研究室</span></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="bonus-calculator.html">計算機</a>
+      <a href="split-bonus-calculator.html" aria-current="page">分次給付</a>
+      <a href="nhi-4x-threshold.html" class="opt">4 倍門檻</a>
+      <a href="bonus-calculator.html#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>所得稅看每一次 · 補充保費看全年</span>
+    <h1>分 3 次發，25 萬年終的 <span class="hl">12,500 元預扣變成 0</span>。</h1>
+    <p class="lede">5% 所得稅是「每次給付」各自看有沒有達到 90,501 元；二代健保 2.11% 是「全年累計」看有沒有超過投保金額 4 倍。所以分次給付只救得了所得稅，救不了補充保費。下面把兩種結果一起算給你。</p>
+    <div class="hero-meta">
+      <span>✓ 逐次列出稅、保費、實領</span>
+      <span>✓ 算出最少要分幾次</span>
+      <span>✓ 免費、不上傳</span>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <h2>分次給付比較機</h2>
+    <p class="sub">預設：年終 25 萬、投保 45,800 元、今年尚未領獎金、分 3 次。</p>
+
+    <div class="calc-wrap">
+      <form class="card calc-card" id="form" autocomplete="off" onsubmit="return false">
+        <h2>你的數字</h2>
+        <p class="calc-sub">每次金額會平均分配，餘數放在前幾次。</p>
+
+        <div class="field">
+          <label>給付年度</label>
+          <div class="seg" id="yearSeg" role="group" aria-label="給付年度">
+            <button type="button" data-year="115" class="is-on">民國 115 年<small>2026 · 90,501</small></button>
+            <button type="button" data-year="116">民國 116 年<small>2027 · 暫用</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="total">年終獎金總額 <span class="hint">稅前</span></label>
+          <div class="input-row"><span class="unit before">NT$</span><input type="number" id="total" value="250000" min="0" step="1000" inputmode="numeric"></div>
+        </div>
+
+        <div class="field">
+          <label for="parts">分幾次給付 <span class="hint">1–12</span></label>
+          <div class="input-row"><input type="number" id="parts" value="3" min="1" max="12" step="1" inputmode="numeric"><span class="unit">次</span></div>
+          <div class="chips" id="partChips">
+            <button type="button" class="chip" data-parts="1">1 次</button>
+            <button type="button" class="chip" data-parts="2">2 次</button>
+            <button type="button" class="chip is-on" data-parts="3">3 次</button>
+            <button type="button" class="chip" data-parts="4">4 次</button>
+            <button type="button" class="chip" data-parts="6">6 次</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="insured">每月健保投保金額 <span class="hint">不是月薪</span></label>
+          <div class="input-row"><span class="unit before">NT$</span><input type="number" id="insured" value="45800" min="0" step="100" inputmode="numeric"></div>
+        </div>
+
+        <div class="field">
+          <label for="ytd">今年已領的獎金累計 <span class="hint">1/1 起</span></label>
+          <div class="input-row"><span class="unit before">NT$</span><input type="number" id="ytd" value="0" min="0" step="1000" inputmode="numeric"></div>
+        </div>
+
+        <details class="adv">
+          <summary>進階：起扣點與費率</summary>
+          <div class="field">
+            <label for="threshold">起扣點</label>
+            <div class="input-row"><span class="unit before">NT$</span><input type="number" id="threshold" value="90501" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field" style="margin-bottom:4px">
+            <label for="rate">補充保費費率 <span class="hint">%</span></label>
+            <div class="input-row"><input type="number" id="rate" value="2.11" min="0" step="0.01" inputmode="decimal"><span class="unit">%</span></div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="calcBtn">重新計算</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">回到預設</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="card result-card" id="resultCard">
+          <div class="result-head" id="resHead">
+            <div class="rh-label">分 3 次發，合計實領</div>
+            <div class="rh-value" id="resNet">NT$248,591</div>
+            <div class="rh-sub" id="resSub">一次發只能領 236,091 元，差 12,500 元</div>
+            <span class="rh-pill" id="resPill">所得稅降到 0</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>所得稅預扣（分次）</dt><dd id="kpiTax" class="pos">NT$0</dd></li>
+              <li class="kpi"><dt>一次發的所得稅</dt><dd id="kpiTaxOnce" class="neg">NT$12,500</dd></li>
+              <li class="kpi"><dt>補充保費（兩者相同）</dt><dd id="kpiNhi">NT$1,409</dd></li>
+              <li class="kpi"><dt>最少幾次免預扣</dt><dd id="kpiMin">3 次</dd></li>
+            </ul>
+
+            <table class="result-tbl">
+              <thead><tr><th>次別</th><th class="r">金額</th><th class="r">所得稅</th><th class="r">補充保費</th><th class="r">實領</th></tr></thead>
+              <tbody id="payRows">
+                <tr><td>第 1 次</td><td class="r">83,334</td><td class="r">0</td><td class="r">0</td><td class="r">83,334</td></tr>
+                <tr><td>第 2 次</td><td class="r">83,333</td><td class="r">0</td><td class="r">0</td><td class="r">83,333</td></tr>
+                <tr><td>第 3 次</td><td class="r">83,333</td><td class="r">0</td><td class="r">1,409</td><td class="r">81,924</td></tr>
+                <tr class="total"><td>合計</td><td class="r">250,000</td><td class="r">0</td><td class="r">1,409</td><td class="r">248,591</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout good" id="splitCallout">
+              <span class="ci">✓</span>
+              <span id="splitText"><b>所得稅：</b>每次 83,333 元左右，都低於起扣點 90,501 元，依法免予扣繳，三次合計少先扣 12,500 元。<b>補充保費：</b>全年累計 250,000 元，超過 4 倍門檻 183,200 元的部分 66,800 元，× 2.11% ＝ 1,409 元，跟一次發完全相同。</span>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span id="footYear">115 年度 · 起扣點 90,501 元</span>
+            <span>免預扣不等於免稅，全年所得仍須申報</span>
+          </div>
+        </div>
+
+        <div class="card cta-card">
+          <h3>分成 1～6 次，哪一種最划算？</h3>
+          <p>所得稅會隨著次數增加而下降；補充保費幾乎不變（只差逐次四捨五入）。</p>
+          <div class="tbl-wrap">
+            <table class="srctbl" id="compareTbl">
+              <thead><tr><th>次數</th><th class="r">每次約</th><th class="r">所得稅合計</th><th class="r">補充保費合計</th><th class="r">實領合計</th></tr></thead>
+              <tbody id="compareRows"></tbody>
+            </table>
+          </div>
+          <p class="field-note" id="compareNote">所得稅在第 3 次之後就降到 0，再加次數只增加行政作業。</p>
+        </div>
+
+        <div class="card cta-card">
+          <h3>小心這三件事</h3>
+          <ul class="kit-list">
+            <li><b>要不同給付日。</b>同一天、同一筆匯款通常算一次給付；分月或分不同日期造冊比較沒有爭議。</li>
+            <li><b>補充保費不會變少。</b>投保金額不變時，全年合計都等於「全年獎金 − 投保金額 × 4」，分次只是分批扣。</li>
+            <li><b>免預扣不等於免稅。</b>明年 5 月申報時，全年所得仍要計入；分次只是把現金留在員工手上。</li>
+          </ul>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-sm" href="bonus-calculator.html">回到單筆實領計算機 →</a>
+            <a class="btn btn-ghost btn-sm" href="nhi-4x-threshold.html">查 4 倍門檻</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>為什麼分次只救所得稅？</h2>
+    <div class="prose">
+      <p>兩套制度的「計算單位」不同，這是所有混淆的來源。</p>
+      <div class="formula">所得稅 5%：看「每一次給付」→ 每次金額 ≥ 起扣點就扣全額 5%
+        二代健保 2.11%：看「全年累計」→ 累計超過投保金額 4 倍的部分才扣</div>
+      <p>把 25 萬拆成 3 次、每次 8.3 萬，每一次都沒達到 90,501 元，所以三次都不預扣；但全年累計仍是 25 萬，超過 4 倍門檻的 66,800 元一樣要繳 2.11%。</p>
+      <p>反過來說，如果獎金總額低於 4 倍投保金額，補充保費本來就是 0，分次給付就只剩「延後 5% 預扣」的好處。對員工來說，當月實領增加；對公司來說，扣繳申報次數增加，但稅款總額不變。</p>
+      <h3>什麼時候分次真的能省補充保費？</h3>
+      <p>只有兩種情況：一是分次跨越年度，1 月 1 日累計歸零；二是給付當月的投保金額調高，4 倍門檻變大。同一年度、同一投保金額下，分幾次都一樣。</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>常見問題</h2>
+    <div class="faq">
+      <details><summary>分次發年終，真的可以少扣 5% 嗎？</summary><p>可以少「預扣」。所得稅看每一次給付有沒有達到起扣點，115 年度是 90,501 元。拆成每次低於這個金額，依法免予扣繳，當月實領增加。但全年所得與明年 5 月申報的稅負完全不變。</p></details>
+      <details><summary>分次發，二代健保補充保費會變少嗎？</summary><p>投保金額不變時不會。補充保費看全年累計超過投保金額 4 倍的部分，分幾次發，全年被計費的總額都等於「全年獎金 − 投保金額 × 4」，只差逐次四捨五入的 1、2 元。</p></details>
+      <details><summary>要分幾次才能完全不用預扣？</summary><p>獎金總額 ÷（起扣點 − 1）後無條件進位。25 萬 ÷ 90,500 ＝ 2.76，所以要 3 次；18 萬要 2 次；9 萬以內 1 次就不會被預扣。</p></details>
+      <details><summary>同一個月分兩天匯款，算兩次給付嗎？</summary><p>扣繳看「每次給付」。同一天、同一筆匯款通常算一次；不同給付日、分別造冊比較沒有爭議。若公司系統把同月獎金合併計算，仍可能視為一次，實際以扣繳義務人作業與國稅局認定為準。</p></details>
+      <details><summary>分次給付會被認為是規避稅負嗎？</summary><p>不會。5% 只是預繳，全年所得一樣要申報，稅負沒有減少，改變的是現金流時點。但每次給付仍要有實際的給付事由與日期，不能事後補造。</p></details>
+      <details><summary>跨到 1 月才發，有什麼不同？</summary><p>補充保費的全年累計從 1 月 1 日重新起算，前一年已發的獎金不占用新年度的 4 倍額度；所得也歸新年度，隔年 5 月才申報。若前一年獎金已超過 4 倍，跨年給付通常是最有效的調整方式。</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>資料來源</h2>
+    <div class="prose">
+      <p class="small">查核日 2026-12-03。依據：薪資所得扣繳辦法第 6、7 條；全民健康保險法第 31 條；全民健康保險扣取及繳納補充保險費辦法第 4、6 條；健保署《扣取及繳納補充保險費實務手冊》115.01 版（逐筆計算、元以下四捨五入）；財政部 115 年度薪資所得扣繳稅額表。一般性試算，非個案稅務意見；實際以公司扣繳與健保署認定為準。</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>年終獎金研究室</h4>
+        <p class="foot-note">給台灣上班族與 HR 的免費試算工具。所有計算都在你的瀏覽器完成，不上傳、不登入。</p>
+      </div>
+      <div>
+        <h4>工具</h4>
+        <ul>
+          <li><a href="bonus-calculator.html">年終獎金實領計算機</a></li>
+          <li><a href="split-bonus-calculator.html">分次給付比較機</a></li>
+          <li><a href="nhi-4x-threshold.html">二代健保 4 倍門檻表</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多工具</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">全部免費工具</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab（EN）</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/au-calc/">Payday Lab AU</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/">JP Calc</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 年終獎金研究室 · 一般性資訊，非稅務或法律意見 · <a href="privacy.html">隱私權</a></p>
+  </div>
+</footer>
+
+<script src="tw-calc-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = TWCalc.format;
+  var year = '115';
+
+  function intVal(id) {
+    var v = Number(($(id).value || '').replace(/,/g, ''));
+    return isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  }
+
+  function opts() {
+    var ratePct = Number($('rate').value);
+    return {
+      insured: intVal('insured') || 29500,
+      ytd: intVal('ytd'),
+      year: year,
+      threshold: intVal('threshold') || TWCalc.thresholdFor(year),
+      rate: isFinite(ratePct) && ratePct > 0 ? ratePct / 100 : 0.0211
+    };
+  }
+
+  function setYear(y) {
+    year = y;
+    Array.prototype.forEach.call($('yearSeg').querySelectorAll('button'), function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-year') === y);
+    });
+    $('threshold').value = TWCalc.yearInfo(y).threshold;
+    render();
+  }
+
+  function render() {
+    var o = opts();
+    var total = intVal('total');
+    var parts = Math.min(12, Math.max(1, intVal('parts') || 1));
+    var r = TWCalc.split(total, parts, o);
+    var once = TWCalc.compute({ bonus: total, ytd: o.ytd, insured: o.insured, year: year, threshold: o.threshold, rate: o.rate });
+    var minParts = Math.min(12, TWCalc.minPartsForZeroTax(total, o.threshold));
+
+    $('resNet').textContent = 'NT$' + fmt(r.net);
+    $('resSub').textContent = '一次發只能領 ' + fmt(once.net) + ' 元，' + (r.taxSaved > 0 ? '差 ' + fmt(r.taxSaved) + ' 元' : '兩者相同');
+    $('resPill').textContent = parts === 1 ? '單筆給付（基準）' : (r.taxTotal === 0 ? '所得稅預扣 0 元' : (r.taxSaved > 0 ? '少先扣 ' + fmt(r.taxSaved) + ' 元' : '預扣與一次發相同'));
+    $('resHead').className = 'result-head' + (r.taxTotal === 0 && r.nhiTotal === 0 ? ' is-clean' : '');
+
+    $('kpiTax').textContent = 'NT$' + fmt(r.taxTotal);
+    $('kpiTax').className = r.taxTotal ? 'neg' : 'pos';
+    $('kpiTaxOnce').textContent = 'NT$' + fmt(once.tax.amount);
+    $('kpiNhi').textContent = 'NT$' + fmt(r.nhiTotal);
+    $('kpiMin').textContent = total === 0 ? '—' : (total < o.threshold ? '1 次' : minParts + ' 次');
+
+    var rows = '';
+    r.payments.forEach(function (p) {
+      rows += '<tr><td>第 ' + p.index + ' 次</td><td class="r">' + fmt(p.amount) + '</td><td class="r">' + fmt(p.tax) +
+        '</td><td class="r">' + fmt(p.nhi) + '</td><td class="r">' + fmt(p.net) + '</td></tr>';
+    });
+    rows += '<tr class="total"><td>合計</td><td class="r">' + fmt(r.total) + '</td><td class="r">' + fmt(r.taxTotal) +
+      '</td><td class="r">' + fmt(r.nhiTotal) + '</td><td class="r">' + fmt(r.net) + '</td></tr>';
+    $('payRows').innerHTML = rows;
+
+    var avg = parts ? Math.floor(total / parts) : 0;
+    var msg;
+    if (r.taxTotal === 0) {
+      msg = '<b>所得稅：</b>每次約 ' + fmt(avg) + ' 元，都低於起扣點 ' + fmt(o.threshold) + ' 元，依法免予扣繳' +
+        (r.taxSaved > 0 ? '，合計少先扣 ' + fmt(r.taxSaved) + ' 元。' : '。') +
+        '<br><b>補充保費：</b>全年累計 ' + fmt(total + o.ytd) + ' 元，' +
+        (r.nhiTotal > 0 ? '超過 4 倍門檻 ' + fmt(o.insured * 4) + ' 元的部分要扣，合計 ' + fmt(r.nhiTotal) + ' 元，跟一次發' + (r.nhiDiff === 0 ? '完全相同' : '差 ' + fmt(Math.abs(r.nhiDiff)) + ' 元') + '。' : '未超過 4 倍門檻，免扣。');
+    } else {
+      msg = '<b>所得稅：</b>每次約 ' + fmt(avg) + ' 元，仍有 ' + r.payments.filter(function (p) { return p.tax > 0; }).length +
+        ' 次達到起扣點 ' + fmt(o.threshold) + ' 元，合計預扣 ' + fmt(r.taxTotal) + ' 元。' +
+        (minParts > parts ? '要完全免預扣，至少要分 ' + minParts + ' 次。' : '') +
+        '<br><b>補充保費：</b>合計 ' + fmt(r.nhiTotal) + ' 元，與一次發' + (r.nhiDiff === 0 ? '相同' : '差 ' + fmt(Math.abs(r.nhiDiff)) + ' 元') + '。';
+    }
+    $('splitText').innerHTML = msg;
+
+    /* compare 1..6 */
+    var cRows = '';
+    var lastTax = null;
+    for (var n = 1; n <= 6; n++) {
+      var s = TWCalc.split(total, n, o);
+      cRows += '<tr' + (n === parts ? ' class="hl"' : '') + '><td>' + n + ' 次</td><td class="r">' + fmt(Math.floor(total / n)) +
+        '</td><td class="r">' + fmt(s.taxTotal) + '</td><td class="r">' + fmt(s.nhiTotal) + '</td><td class="r">' + fmt(s.net) + '</td></tr>';
+      lastTax = s.taxTotal;
+    }
+    $('compareRows').innerHTML = cRows;
+    $('compareNote').textContent = lastTax === 0
+      ? '所得稅在 ' + minParts + ' 次之後就降到 0，再加次數只增加行政作業。'
+      : '目前試算到 6 次，所得稅仍未降到 0；可把次數再調高，或確認起扣點是否正確。';
+
+    $('footYear').textContent = TWCalc.yearInfo(year).year + ' 年度 · 起扣點 ' + fmt(o.threshold) + ' 元';
+
+    Array.prototype.forEach.call($('partChips').querySelectorAll('.chip'), function (b) {
+      b.classList.toggle('is-on', Number(b.getAttribute('data-parts')) === parts);
+    });
+
+    try {
+      var q = new URLSearchParams(location.search);
+      q.set('total', total); q.set('parts', parts); q.set('insured', o.insured); q.set('ytd', o.ytd); q.set('year', year);
+      history.replaceState(null, '', location.pathname + '?' + q.toString());
+    } catch (e) {}
+  }
+
+  var form = $('form');
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  $('calcBtn').addEventListener('click', function () { render(); $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('resetBtn').addEventListener('click', function () {
+    $('total').value = '250000'; $('parts').value = '3'; $('insured').value = '45800';
+    $('ytd').value = '0'; $('rate').value = '2.11'; setYear('115');
+  });
+  Array.prototype.forEach.call($('yearSeg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { setYear(b.getAttribute('data-year')); });
+  });
+  Array.prototype.forEach.call($('partChips').querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () { $('parts').value = b.getAttribute('data-parts'); render(); });
+  });
+
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('total')) { $('total').value = q.get('total'); }
+    if (q.get('parts')) { $('parts').value = q.get('parts'); }
+    if (q.get('insured')) { $('insured').value = q.get('insured'); }
+    if (q.get('ytd')) { $('ytd').value = q.get('ytd'); }
+    var y = q.get('year');
+    if (y === '115' || y === '116') { setYear(y); return; }
+  })();
+
+  render();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+  data-lang="zh"
+  data-report-target="#resultCard"
+  data-cta-href="https://jwrkh0943-ctrl.github.io/tw-calc/"
+  data-cta-label="更多年終與健保工具"
+  data-cta-note="免費、免註冊"></script>
+</body>
+</html>
