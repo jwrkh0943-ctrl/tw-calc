@@ -2,13 +2,13 @@
 
 > 台灣年終獎金、三節獎金與紅利的免費試算工具：5% 所得稅扣繳、二代健保 2.11% 補充保費、4 倍投保金額門檻與實領金額。純靜態網頁，計算全部在瀏覽器完成，不上傳任何數字。
 
-Base URL: https://jwrkh0943-ctrl.github.io/tw-calc/
+Base URL: https://rulecalc.io/tw-calc/
 
 ## 工具
 
-- [年終獎金實領計算機](https://jwrkh0943-ctrl.github.io/tw-calc/bonus-calculator.html)：輸入月投保金額、今年累計獎金與本次年終，算出 5% 所得稅預扣、2.11% 補充保費與實領金額；顯示 4 倍門檻、剩餘免扣空間與起扣點前後 1 元的差異。
-- [分次給付比較機](https://jwrkh0943-ctrl.github.io/tw-calc/split-bonus-calculator.html)：把年終拆成 2～12 次，逐次列出稅、保費與實領，算出完全免預扣所需的最少次數。
-- [二代健保 4 倍門檻對照表](https://jwrkh0943-ctrl.github.io/tw-calc/nhi-4x-threshold.html)：115 年健保投保金額 58 級（29,500～313,000 元）的 4 倍門檻與對應月薪。
+- [年終獎金實領計算機](https://rulecalc.io/tw-calc/bonus-calculator.html)：輸入月投保金額、今年累計獎金與本次年終，算出 5% 所得稅預扣、2.11% 補充保費與實領金額；顯示 4 倍門檻、剩餘免扣空間與起扣點前後 1 元的差異。
+- [分次給付比較機](https://rulecalc.io/tw-calc/split-bonus-calculator.html)：把年終拆成 2～12 次，逐次列出稅、保費與實領，算出完全免預扣所需的最少次數。
+- [二代健保 4 倍門檻對照表](https://rulecalc.io/tw-calc/nhi-4x-threshold.html)：115 年健保投保金額 58 級（29,500～313,000 元）的 4 倍門檻與對應月薪。
 
 ## 關鍵數字（2026-12-03 查核）
 
@@ -29,4 +29,4 @@ Base URL: https://jwrkh0943-ctrl.github.io/tw-calc/
 
 ## 其他
 
-- [隱私權與 Cookie 說明](https://jwrkh0943-ctrl.github.io/tw-calc/privacy.html)
+- [隱私權與 Cookie 說明](https://rulecalc.io/tw-calc/privacy.html)
