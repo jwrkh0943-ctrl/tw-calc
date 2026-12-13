@@ -1,0 +1,37 @@
+name: rcfix-1213
+
+# One-off, idempotent fixes from the 2026-12-13 AdSense review
+# (see .github/workflows/rcfix-1213.py). Re-running changes nothing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rcfix-1213
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    if: ${{ !startsWith(github.event.head_commit.message || '', 'rcfix1213:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply 2026-12-13 review fixes
+        run: python3 .github/workflows/rcfix-1213.py
+      - name: Commit changed pages
+        run: |
+          git config user.name "jwrkh0943-ctrl"
+          git config user.email "jwrkh0943@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "rcfix1213: finds noindex + home nav, legal-page AdSense loader, taxcheck placeholders, tw 5% withholding fact"
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
